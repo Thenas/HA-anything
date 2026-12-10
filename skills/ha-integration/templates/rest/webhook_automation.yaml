@@ -1,0 +1,13 @@
+# Inbound webhook: an external system POSTs to /api/webhook/<webhook_id>.
+# Replace the webhook_id with a unique, unguessable string and share the full
+# URL (https://<your-ha>/api/webhook/<webhook_id>) only with the caller.
+- id: "webhook_example"
+  alias: "Webhook from external system"
+  trigger:
+    - platform: webhook
+      webhook_id: "CHANGE_ME_unique_webhook_id"
+  condition: []
+  action:
+    - service: notify.mobile_app_my_phone
+      data:
+        message: "Webhook fired with payload: {{ trigger.json }}"

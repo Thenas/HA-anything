@@ -1,0 +1,10 @@
+# Script: a reusable action sequence, exposed as a service (script.<name>).
+goodnight:
+  alias: "Goodnight routine"
+  sequence:
+    - service: light.turn_off
+      target:
+        entity_id: light.bedroom
+    - service: cover.close_cover
+      target:
+        entity_id: cover.bedroom

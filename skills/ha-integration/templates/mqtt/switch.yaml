@@ -1,0 +1,14 @@
+# Manual MQTT switch: a controllable actuator over MQTT.
+# command_topic + payload_on/off define how HA controls it;
+# state_topic reports the current state.
+mqtt:
+  switch:
+    - name: "Desk Lamp"
+      state_topic: "home/desk_lamp/state"
+      command_topic: "home/desk_lamp/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_on: "ON"
+      state_off: "OFF"
+      optimistic: false
+      unique_id: "desk_lamp_01"

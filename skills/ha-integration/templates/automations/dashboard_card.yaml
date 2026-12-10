@@ -1,0 +1,13 @@
+# Lovelace dashboard view/cards (ui-lovelace.yaml).
+views:
+  - title: Living room
+    cards:
+      - type: entities
+        title: Climate
+        entities:
+          - climate.living_room
+          - sensor.living_room_temperature
+      - type: gauge
+        entity: sensor.living_room_temperature
+        min: 0
+        max: 40

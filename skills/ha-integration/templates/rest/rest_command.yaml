@@ -1,0 +1,12 @@
+# Outbound REST call: Home Assistant invokes an external endpoint on demand.
+# Invoke from an automation/script via: service: rest_command.example_notify
+rest_command:
+  example_notify:
+    url: "https://api.example.com/v1/events"
+    method: post
+    headers:
+      # In a real config, use:  authorization: !secret example_api_token
+      authorization: "CHANGE_ME_api_token"
+      content-type: application/json
+    payload: '{"event": "{{ event }}", "value": {{ value }}}'
+    content_type: application/json

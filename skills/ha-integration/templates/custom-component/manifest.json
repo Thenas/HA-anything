@@ -1,0 +1,9 @@
+{
+  "domain": "example",
+  "name": "Example Integration",
+  "version": "0.1.0",
+  "codeowners": ["@you"],
+  "requirements": [],
+  "dependencies": [],
+  "iot_class": "local_polling"
+}

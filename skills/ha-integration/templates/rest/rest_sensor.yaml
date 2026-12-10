@@ -1,0 +1,18 @@
+# RESTful sensor: poll an external API on a schedule and expose fields as
+# sensors. value_template maps a response field (via value_json) to the state.
+rest:
+  - resource: "https://api.example.com/v2/weather"
+    method: get
+    scan_interval: 300
+    headers:
+      # In a real config, use:  authorization: !secret example_api_token
+      authorization: "CHANGE_ME_api_token"
+    sensor:
+      - name: "External temperature"
+        value_template: "{{ value_json.main.temp }}"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        json_attributes_path: "$.main"
+        json_attributes:
+          - humidity
+          - pressure

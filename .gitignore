@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Local machine configuration (not part of the published skill)
+.pi/
+
+# OS / editor
+.DS_Store
+*.swp

@@ -1,0 +1,10 @@
+# Manual MQTT sensor: a device publishes values to a topic.
+# value_template parses the incoming payload (JSON paths are common).
+mqtt:
+  sensor:
+    - name: "Office Temperature"
+      state_topic: "home/office/temperature"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      value_template: "{{ value_json.temperature }}"
+      unique_id: "office_temperature_01"

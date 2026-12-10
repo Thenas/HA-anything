@@ -1,0 +1,15 @@
+# MQTT discovery payload. Publish this (as JSON) to:
+#   <discovery_prefix>/sensor/<object_id>/config
+# Default discovery_prefix is "homeassistant". The entity is auto-created with
+# the device metadata below; updates arrive on state_topic.
+name: "Office Temperature"
+state_topic: "home/office/temperature"
+unit_of_measurement: "°C"
+device_class: temperature
+unique_id: "office_temperature_01"
+device:
+  identifiers:
+    - "office_multisensor_01"
+  name: "Office Multisensor"
+  manufacturer: "DIY"
+  model: "ESP32-Multisensor"

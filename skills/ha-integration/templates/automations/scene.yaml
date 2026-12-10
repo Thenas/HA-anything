@@ -1,0 +1,9 @@
+# Scene: captures entity states, restorable in one call (scene.turn_on).
+- id: "movie_night"
+  name: "Movie night"
+  entities:
+    light.living_room:
+      state: "on"
+      brightness: 80
+    cover.living_room:
+      state: "closed"
